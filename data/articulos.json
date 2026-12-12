@@ -2,6 +2,15 @@
   "_nota": "Fuente de verdad de index.html y del archivo. La portada es automática: arriba 'Próximos vencimientos' (notas con 'vence' igual o posterior a hoy, por fecha límite) y debajo 'Lo último' (el resto, por fecha de movimiento más reciente). 'tag', 'tema', 'buscar' y 'resumen' alimentan las tarjetas. 'buscar' es el texto del buscador (data-search).",
   "notas": [
     {
+      "href": "https://radarprofesional.online/actualidad/superfinanciera-circular-externa-12-2026-riesgos-fiduciarios/",
+      "titulo": "Superfinanciera expide la Circular Externa 12 de 2026 sobre riesgos en negocios fiduciarios con recursos publicos",
+      "meta": "Fecha de la fuente: 9 diciembre 2026 · Publicada en el sitio: 10 diciembre 2026",
+      "tema": "auditoria y aseguramiento",
+      "tag": "auditoria y aseguramiento",
+      "resumen": "La Superfinanciera expidió la Circular Externa 12 de 2026 sobre gestión de riesgos en negocios fiduciarios que administran recursos públicos.",
+      "buscar": "Superfinanciera Circular Externa 12 2026 riesgos negocios fiduciarios recursos publicos Boletin 843 Decreto 510 2026 Decreto 2555 auditoria aseguramiento"
+    },
+    {
       "href": "https://radarprofesional.online/actualidad/dian-res-000036-2026-comites-conciliacion/",
       "titulo": "DIAN crea comités especiales de conciliación en Grandes Contribuyentes y seccionales de impuestos, aduanas e impuestos y aduanas",
       "meta": "Fecha de la fuente: 10 noviembre 2026 · Publicada en el sitio: 19 noviembre 2026",
