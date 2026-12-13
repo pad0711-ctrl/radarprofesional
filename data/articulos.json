@@ -2,6 +2,14 @@
   "_nota": "Fuente de verdad de index.html y del archivo. La portada es automática: arriba 'Próximos vencimientos' (notas con 'vence' igual o posterior a hoy, por fecha límite) y debajo 'Lo último' (el resto, por fecha de movimiento más reciente). 'tag', 'tema', 'buscar' y 'resumen' alimentan las tarjetas. 'buscar' es el texto del buscador (data-search).",
   "notas": [
     {
+      "href": "https://radarprofesional.online/actualidad/dian-proyecto-tin-fatca-formulario-2912/",
+      "titulo": "DIAN propone exigir el TIN de EE. UU. en todas las cuentas reportables FATCA y crear el Formulario 2912",
+      "meta": "Fecha de la fuente: 7 diciembre 2026 · Publicada en el sitio: 12 diciembre 2026",
+      "tema": "Tributario",
+      "resumen": "",
+      "buscar": ""
+    },
+    {
       "href": "https://radarprofesional.online/actualidad/superfinanciera-circular-externa-12-2026-riesgos-fiduciarios/",
       "titulo": "Superfinanciera expide la Circular Externa 12 de 2026 sobre riesgos en negocios fiduciarios con recursos publicos",
       "meta": "Fecha de la fuente: 9 diciembre 2026 · Publicada en el sitio: 10 diciembre 2026",
