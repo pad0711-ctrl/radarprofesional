@@ -177,7 +177,7 @@ def render_portada(notas, hoy=None):
     items = vencimientos_abiertos(notas, hoy)
     if not items:
         cuerpo = ('    <p class="agenda-vacia">No hay plazos abiertos en este momento. '
-                  '<a href="/calendario-tributario-2026/">Consulta el calendario tributario 2026</a>.</p>\n')
+                  '<a href="/calendario-tributario-2027/">Consulta el calendario tributario 2027</a>.</p>\n')
     else:
         lis = "".join(
             f'      <li><time datetime="{n["vence"]}">{fecha_larga(date.fromisoformat(n["vence"]))}</time>'
