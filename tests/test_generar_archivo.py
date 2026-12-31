@@ -221,7 +221,7 @@ class Portada(unittest.TestCase):
     def test_sin_plazos_abiertos_muestra_mensaje_y_enlace(self):
         salida = g.render_portada(self.limpia(NOTAS), self.HOY)
         self.assertIn("No hay plazos abiertos en este momento.", salida)
-        self.assertIn('href="/calendario-tributario-2026/"', salida)
+        self.assertIn('href="/calendario-tributario-2027/"', salida)
         self.assertNotIn("<ol", salida)
 
     def test_fecha_larga_en_la_agenda(self):

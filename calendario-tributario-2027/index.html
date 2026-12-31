@@ -91,18 +91,18 @@ function calcular(nit,o){
   var etiquetaPn='Dos últimos dígitos '+String(t.n2).padStart(2,'0');
 
   if(rst){
-    add(D(2027,4,RST_REN[gix(d)]),'RST · declaración consolidada de renta','Año gravable 2026',etiquetaDig+' (grupos de dígitos)');
+    add(D(2027,4,RST_REN[gix(d)]),'RST · declaración consolidada de renta','Declaración de 2027',etiquetaDig+' (grupos de dígitos)');
     RST_ANT.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'RST · anticipo bimestral','Periodo '+r[3],etiquetaDig);});
-    add(D(2027,2,RST_IVA[gix(d)]),'RST · declaración consolidada de IVA','Año 2026',etiquetaDig+' (grupos de dígitos)');
+    add(D(2027,2,RST_IVA[gix(d)]),'RST · declaración consolidada de IVA','Declaración de 2027',etiquetaDig+' (grupos de dígitos)');
   } else {
     if(gc){
-      R_GC.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),r[3],'Año gravable 2026',etiquetaDig+' · gran contribuyente');});
+      R_GC.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),r[3],'Declaración de 2027',etiquetaDig+' · gran contribuyente');});
     } else if(tipo==='pj'){
-      R_PJ.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),r[3],'Año gravable 2026',etiquetaDig+(rte?' · RTE: confirma con tu contador':''));});
+      R_PJ.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),r[3],'Declaración de 2027',etiquetaDig+(rte?' · RTE: confirma con tu contador':''));});
     } else {
-      add(pnFecha(vv),'Renta personas naturales y sucesiones ilíquidas','Año gravable 2026',etiquetaPn);
+      add(pnFecha(vv),'Renta personas naturales y sucesiones ilíquidas','Declaración de 2027',etiquetaPn);
     }
-    if(rte) add(D(2027,6,30),'RTE · actualización y memoria económica','Año gravable 2026','Fecha de 2027 por confirmar para 2027: no aparece en el calendario 2027 de la DIAN');
+    if(rte) add(D(2027,6,30),'RTE · actualización y memoria económica','Declaración de 2027','Fecha de 2027 por confirmar para 2027: no aparece en el calendario 2027 de la DIAN');
     if(o.iva==='bim') IVA_BIM.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'IVA bimestral','Periodo '+r[3],etiquetaDig);});
     if(o.iva==='cuat') IVA_CUAT.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'IVA cuatrimestral','Periodo '+r[3],etiquetaDig);});
   }
@@ -110,25 +110,25 @@ function calcular(nit,o){
   if(o.ret) RET.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'Retención en la fuente (declaración mensual)','Periodo '+r[3],etiquetaDig);});
 
   if(o.pat){
-    add(D(2027,5,R_PJ[0][2][dix(d)]),'Impuesto al patrimonio · 1.ª cuota','Año gravable 2026',etiquetaDig);
-    add(D(2027,9,14),'Impuesto al patrimonio · 2.ª cuota','Año gravable 2026','Fecha fija para todos los NIT');
+    add(D(2027,5,R_PJ[0][2][dix(d)]),'Impuesto al patrimonio · 1.ª cuota','Declaración de 2027',etiquetaDig);
+    add(D(2027,9,14),'Impuesto al patrimonio · 2.ª cuota','Declaración de 2027','Fecha fija para todos los NIT');
   }
   if(o.act){
     var fa = gc?D(2027,4,R_GC[1][2][dix(d)]):(rst?D(2027,4,RST_REN[gix(d)]):((tipo==='pj')?D(2027,5,R_PJ[0][2][dix(d)]):pnFecha(vv)));
-    add(fa,'Declaración anual de activos en el exterior','Año gravable 2026',(tipo==='pn'&&!gc&&!rst)?etiquetaPn:etiquetaDig);
+    add(fa,'Declaración anual de activos en el exterior','Declaración de 2027',(tipo==='pn'&&!gc&&!rst)?etiquetaPn:etiquetaDig);
   }
   if(o.pt){
-    add(D(2027,9,SEP_DIG[dix(d)]),'Precios de transferencia · declaración informativa y documentación comprobatoria','Año gravable 2026',etiquetaDig);
+    add(D(2027,9,SEP_DIG[dix(d)]),'Precios de transferencia · declaración informativa y documentación comprobatoria','Declaración de 2027',etiquetaDig);
   }
-  if(o.pais) add(D(2027,12,15),'Informe país por país','Año gravable 2026','Fecha fija para todos los NIT; aplica a grupos obligados');
+  if(o.pais) add(D(2027,12,15),'Informe país por país','Declaración de 2027','Fecha fija para todos los NIT; aplica a grupos obligados');
   if(o.con) IVA_BIM.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'Consumo (bolsas plásticas y cannabis)','Periodo '+r[3],etiquetaDig);});
   if(o.gas) GAS.forEach(function(r){add(D(r[0],r[1],r[2]),'Gasolina y ACPM · declaración y pago mensual','Periodo '+r[3],'Fecha fija');});
   if(o.car) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'Impuesto nacional al carbono','Periodo '+r[3],'Fecha fija');});
   if(o.pes) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'PES · pagos anticipados bimestrales','Periodo '+r[3],'Fecha fija');});
-  if(o.pes) add(D(2027,4,21),'PES · declaración anual','Año gravable 2026','Fecha fija para todos los NIT (independiente del NIT)');
+  if(o.pes) add(D(2027,4,21),'PES · declaración anual','Declaración de 2027','Fecha fija para todos los NIT (independiente del NIT)');
   if(o.ivx) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'IVA a prestadores de servicios desde el exterior','Periodo '+r[3],'Fecha fija');});
   if(o.beb) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'Bebidas ultraprocesadas','Periodo '+r[3],'Fecha fija');});
-  if(o.pla) add(D(2027,2,12),'Productos plásticos de un solo uso · presentación y pago','Año gravable 2026','Fecha fija para todos los NIT');
+  if(o.pla) add(D(2027,2,12),'Productos plásticos de un solo uso · presentación y pago','Declaración de 2027','Fecha fija para todos los NIT');
   if(o.exo){out.exoPendiente=true;}
   if(o.rub) RUB.forEach(function(r){add(D(2027,r[0],r[1]),'RUB · actualización de beneficiarios finales','Actualización 2027','Fecha fija para todos los NIT');});
   out.sort(function(a,b){return a.f-b.f;});
