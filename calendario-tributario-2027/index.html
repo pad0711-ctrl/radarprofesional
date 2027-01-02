@@ -163,10 +163,9 @@ function leer(){
 function filasCsv(res){
   var q=String.fromCharCode(34);
   function c(x){return q+String(x).split(q).join(q+q)+q;}
-  var cab=['Fecha (ISO)','Fecha','Obligación','Periodo','Nota','Fuente'].map(c).join(';');
-  var filas=res.obligaciones.map(function(o){return [iso(o.f),fmt(o.f),o.ob,o.per,o.nota,o.fuente].map(c).join(';');});
-  var meta=[['NIT sin dígito de verificación',res.nit],['Perfil',res.perfil],['Fecha de generación',iso(res.generado)]].map(function(p){return c(p[0])+';'+c(p[1]);});
-  return String.fromCharCode(65279)+meta.concat([cab]).concat(filas).join(String.fromCharCode(10));
+  var cab=['NIT sin dígito de verificación','Perfil','Fecha de generación','Fecha (ISO)','Fecha','Obligación','Periodo','Nota','Fuente'].map(c).join(';');
+  var filas=res.obligaciones.map(function(o){return [res.nit,res.perfil,iso(res.generado),iso(o.f),fmt(o.f),o.ob,o.per,o.nota,o.fuente].map(c).join(';');});
+  return String.fromCharCode(65279)+[cab].concat(filas).join(String.fromCharCode(10));
 }
 v('f').addEventListener('submit',function(e){
   e.preventDefault();
