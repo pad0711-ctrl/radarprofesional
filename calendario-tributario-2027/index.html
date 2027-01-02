@@ -121,13 +121,13 @@ function calcular(nit,o){
     add(D(2027,9,SEP_DIG[dix(d)]),'Precios de transferencia · declaración informativa y documentación comprobatoria','Año gravable 2026',etiquetaDig);
   }
   if(o.pais) add(D(2027,12,15),'Informe país por país','Año gravable 2026','Fecha fija para todos los NIT; aplica a grupos obligados');
-  if(o.con) IVA_BIM.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'Consumo (bolsas plásticas y cannabis)','Periodo '+r[3],etiquetaDig);});
+  if(o.con) IVA_BIM.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'Impuesto nacional al consumo (incluye bolsas plásticas y cannabis)','Periodo '+r[3],etiquetaDig);});
   if(o.gas) GAS.forEach(function(r){add(D(r[0],r[1],r[2]),'Gasolina y ACPM · declaración y pago mensual','Periodo '+r[3],'Fecha fija');});
   if(o.car) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'Impuesto nacional al carbono','Periodo '+r[3],'Fecha fija');});
   if(o.pes) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'PES · pagos anticipados bimestrales','Periodo '+r[3],'Fecha fija');});
   if(o.pes) add(D(2027,4,21),'PES · declaración anual','Año gravable 2026','Fecha fija para todos los NIT (independiente del NIT)');
   if(o.ivx) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'IVA a prestadores de servicios desde el exterior','Periodo '+r[3],'Fecha fija');});
-  if(o.beb) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'Bebidas ultraprocesadas','Periodo '+r[3],'Fecha fija');});
+  if(o.beb) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'Bebidas azucaradas y comestibles ultraprocesados','Periodo '+r[3],'Fecha fija');});
   if(o.pla) add(D(2027,2,12),'Productos plásticos de un solo uso · presentación y pago','Año gravable 2026','Pendiente: el art. 166, num. 2 de la Ley 2646 de 2026 parece derogar este impuesto; confirmar antes de usar esta fecha');
   if(o.exo){out.exoPendiente=true;}
   if(o.rub&&tipo==='pj') RUB.forEach(function(r){var f=D(2027,r[0],r[1]),fds=(f.getDay()===0||f.getDay()===6);add(f,'RUB · actualización de beneficiarios finales','Actualización 2027',fds?'Cae en fin de semana: confirmar el día hábil siguiente':'Fecha fija para todos los NIT');});
@@ -147,7 +147,7 @@ var ultimo=null;
 var ivaSel=v('iva'), regSel=v('regimen');
 function ajustarIva(){var rst=regSel.value==='rst';ivaSel.disabled=rst;v('ivaNota').textContent=rst?'En RST la declaración de IVA es la consolidada (se calcula sola).':'';}
 regSel.addEventListener('change',ajustarIva);ajustarIva();
-v('tipo').addEventListener('change',function(){v('o_ret').checked=v('tipo').value==='pj';});
+v('tipo').addEventListener('change',function(){var pj=v('tipo').value==='pj';v('o_ret').checked=pj;v('o_rub').checked=pj;});
 function leer(){
   return {tipo:v('tipo').value,regimen:regSel.value,gc:v('gc').value==='si',iva:ivaSel.value,
     ret:v('o_ret').checked,exo:v('o_exo').checked,rub:v('o_rub').checked,pat:v('o_pat').checked,act:v('o_act').checked,pt:v('o_pt').checked,pais:v('o_pais').checked,con:v('o_con').checked,gas:v('o_gas').checked,car:v('o_car').checked,pes:v('o_pes').checked,ivx:v('o_ivx').checked,beb:v('o_beb').checked,pla:v('o_pla').checked};
