@@ -20,7 +20,7 @@
 
 <fieldset><legend>Obligaciones que tienes</legend>
 <div class="checks">
-<label><input type="checkbox" id="o_ret"> Retención en la fuente (soy agente retenedor)</label>
+<label><input type="checkbox" id="o_ret" checked> Retención en la fuente (soy agente retenedor)</label>
 <label><input type="checkbox" id="o_exo" disabled=""> Información exógena (2027: sin fechas en el calendario DIAN; no se calcula)</label>
 <label><input type="checkbox" id="o_rub" checked> RUB, registro de beneficiarios finales</label>
 <label><input type="checkbox" id="o_pat" disabled=""> Impuesto al patrimonio (no se calcula: derogado por la Ley 2646 de 2026, art. 166, num. 9)</label>
@@ -45,7 +45,7 @@
 
 <h2>Qué cubre esta versión</h2>
 <p>Impuestos y obligaciones nacionales del calendario de la DIAN para 2027: renta (personas jurídicas, naturales, grandes contribuyentes, RST y RTE), IVA bimestral y cuatrimestral, IVA consolidado del RST, anticipos del RST, retención en la fuente, activos en el exterior, precios de transferencia, informe país por país, consumo, gasolina y ACPM, carbono, PES, IVA de servicios desde el exterior, bebidas ultraprocesadas, plásticos de un solo uso, y RUB.</p>
-<p>No cubre todavía el ICA ni otros impuestos municipales o distritales. Esa parte se agregará en una versión posterior.</p>
+<p>No cubre todavía el GMF, el ICA ni otros impuestos municipales o distritales. Esa parte se agregará en una versión posterior.</p>
 
 <h2>Cómo se leen las fechas</h2>
 <p>Las fechas salen de la tabla oficial de la DIAN (Calendario Tributario 2027), que asigna una fecha a cada último dígito del NIT. Para personas naturales en renta y activos en el exterior, la tabla usa los dos últimos dígitos. La información exógena no aparece en el calendario 2027 de la DIAN, así que esta versión no la calcula.</p>
@@ -86,7 +86,7 @@ function calcular(nit,o){
   var rst=o.regimen==='rst', rte=o.regimen==='rte';
   var tipo=rte?'pj':o.tipo;
   var gc=o.gc&&o.regimen==='ordinario';
-  function add(f,ob,per,nota,fuente){out.push({f:f,ob:ob,per:per,nota:nota||'',fuente:fuente||'Calendario Tributario 2027 (DIAN) · sujeto a Ley 2646 de 2026'});}
+  function add(f,ob,per,nota,fuente){out.push({f:f,ob:ob,per:per,nota:nota||'',fuente:fuente||(/2026$/.test(per)?'Calendario Tributario 2026 (DIAN), vencimiento de enero de 2027':'Calendario Tributario 2027 (DIAN) · sujeto a Ley 2646 de 2026')});}
   var etiquetaDig='Último dígito '+d;
   var etiquetaPn='Dos últimos dígitos '+String(t.n2).padStart(2,'0');
 
@@ -102,7 +102,7 @@ function calcular(nit,o){
     } else {
       add(pnFecha(vv),'Renta personas naturales y sucesiones ilíquidas','Año gravable 2026',etiquetaPn);
     }
-    if(rte) add(D(2027,6,30),'RTE · actualización y memoria económica','Año gravable 2026','Fecha de 2027 por confirmar para 2027: no aparece en el calendario 2027 de la DIAN');
+    if(rte) add(D(2027,6,30),'RTE · actualización y memoria económica','Año gravable 2026','Fecha por confirmar: no aparece en el calendario 2027 de la DIAN','Pendiente: sin fuente oficial 2027 en esta herramienta');
     if(o.iva==='bim') IVA_BIM.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'IVA bimestral','Periodo '+r[3],etiquetaDig);});
     if(o.iva==='cuat') IVA_CUAT.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'IVA cuatrimestral','Periodo '+r[3],etiquetaDig);});
   }
@@ -147,6 +147,7 @@ var ultimo=null;
 var ivaSel=v('iva'), regSel=v('regimen');
 function ajustarIva(){var rst=regSel.value==='rst';ivaSel.disabled=rst;v('ivaNota').textContent=rst?'En RST la declaración de IVA es la consolidada (se calcula sola).':'';}
 regSel.addEventListener('change',ajustarIva);ajustarIva();
+v('tipo').addEventListener('change',function(){v('o_ret').checked=v('tipo').value==='pj';});
 function leer(){
   return {tipo:v('tipo').value,regimen:regSel.value,gc:v('gc').value==='si',iva:ivaSel.value,
     ret:v('o_ret').checked,exo:v('o_exo').checked,rub:v('o_rub').checked,pat:v('o_pat').checked,act:v('o_act').checked,pt:v('o_pt').checked,pais:v('o_pais').checked,con:v('o_con').checked,gas:v('o_gas').checked,car:v('o_car').checked,pes:v('o_pes').checked,ivx:v('o_ivx').checked,beb:v('o_beb').checked,pla:v('o_pla').checked};
