@@ -44,7 +44,7 @@
 <div class="actions"><button id="csv" class="alt" type="button" disabled>Descargar resultado (CSV, se abre en Excel)</button></div>
 
 <h2>Qué cubre esta versión</h2>
-<p>Impuestos y obligaciones nacionales del calendario de la DIAN para 2027: renta (personas jurídicas, naturales, grandes contribuyentes, RST y RTE), IVA bimestral y cuatrimestral, IVA consolidado del RST, anticipos del RST, retención en la fuente, activos en el exterior, precios de transferencia, informe país por país, consumo, gasolina y ACPM, carbono, PES, IVA de servicios desde el exterior, bebidas ultraprocesadas, plásticos de un solo uso, y RUB.</p>
+<p>Impuestos y obligaciones nacionales del calendario de la DIAN para 2027: renta (personas jurídicas, naturales, grandes contribuyentes, RST y RTE), IVA bimestral y cuatrimestral, IVA consolidado del RST, anticipos del RST, retención en la fuente, activos en el exterior, precios de transferencia, informe país por país, consumo, gasolina y ACPM, carbono, PES, IVA de servicios desde el exterior, bebidas azucaradas y comestibles ultraprocesados, plásticos de un solo uso, y RUB.</p>
 <p>No cubre todavía el GMF, el ICA ni otros impuestos municipales o distritales. Esa parte se agregará en una versión posterior.</p>
 
 <h2>Cómo se leen las fechas</h2>
@@ -147,7 +147,10 @@ var ultimo=null;
 var ivaSel=v('iva'), regSel=v('regimen');
 function ajustarIva(){var rst=regSel.value==='rst';ivaSel.disabled=rst;v('ivaNota').textContent=rst?'En RST la declaración de IVA es la consolidada (se calcula sola).':'';}
 regSel.addEventListener('change',ajustarIva);ajustarIva();
-v('tipo').addEventListener('change',function(){var pj=v('tipo').value==='pj';v('o_ret').checked=pj;v('o_rub').checked=pj;});
+function ajustarMarcas(){var pj=v('tipo').value==='pj'||v('regimen').value==='rte';v('o_ret').checked=pj;v('o_rub').checked=pj;}
+v('tipo').addEventListener('change',ajustarMarcas);
+v('regimen').addEventListener('change',ajustarMarcas);
+ajustarMarcas();
 function leer(){
   return {tipo:v('tipo').value,regimen:regSel.value,gc:v('gc').value==='si',iva:ivaSel.value,
     ret:v('o_ret').checked,exo:v('o_exo').checked,rub:v('o_rub').checked,pat:v('o_pat').checked,act:v('o_act').checked,pt:v('o_pt').checked,pais:v('o_pais').checked,con:v('o_con').checked,gas:v('o_gas').checked,car:v('o_car').checked,pes:v('o_pes').checked,ivx:v('o_ivx').checked,beb:v('o_beb').checked,pla:v('o_pla').checked};
