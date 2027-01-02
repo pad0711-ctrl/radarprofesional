@@ -11,7 +11,7 @@
 
 <form id="f">
 <div class="grid">
-<div class="field"><label for="nit">NIT sin dígito de verificación</label><input id="nit" type="text" inputmode="numeric" maxlength="12" placeholder="Ej. 900123456" required></div>
+<div class="field"><label for="nit">NIT sin dígito de verificación</label><input id="nit" type="text" inputmode="numeric" maxlength="12" placeholder="Ej. 900123456"></div>
 <div class="field"><label for="tipo">Tipo de contribuyente</label><select id="tipo"><option value="pj">Persona jurídica</option><option value="pn">Persona natural</option></select><small>Con RTE el tipo es persona jurídica.</small></div>
 <div class="field"><label for="regimen">Régimen</label><select id="regimen"><option value="ordinario">Ordinario (régimen general)</option><option value="rst">Régimen Simple de Tributación (RST)</option><option value="rte">Régimen Tributario Especial (RTE)</option></select></div>
 <div class="field"><label for="gc">Gran contribuyente</label><select id="gc"><option value="no">No</option><option value="si">Sí</option></select><small>Búscalo en tu RUT o en la resolución de la DIAN. La herramienta no lo consulta.</small></div>
@@ -44,7 +44,7 @@
 <div class="actions"><button id="csv" class="alt" type="button" disabled>Descargar resultado (CSV, se abre en Excel)</button></div>
 
 <h2>Qué cubre esta versión</h2>
-<p>Impuestos y obligaciones nacionales del calendario de la DIAN para 2027: renta (personas jurídicas, naturales, grandes contribuyentes, RST y RTE), IVA bimestral y cuatrimestral, IVA consolidado del RST, anticipos del RST, retención en la fuente, impuesto al patrimonio, activos en el exterior, precios de transferencia, informe país por país, consumo, gasolina y ACPM, carbono, PES, IVA de servicios desde el exterior, bebidas ultraprocesadas, plásticos de un solo uso, RUB y exógena.</p>
+<p>Impuestos y obligaciones nacionales del calendario de la DIAN para 2027: renta (personas jurídicas, naturales, grandes contribuyentes, RST y RTE), IVA bimestral y cuatrimestral, IVA consolidado del RST, anticipos del RST, retención en la fuente, activos en el exterior, precios de transferencia, informe país por país, consumo, gasolina y ACPM, carbono, PES, IVA de servicios desde el exterior, bebidas ultraprocesadas, plásticos de un solo uso, y RUB.</p>
 <p>No cubre todavía el ICA ni otros impuestos municipales o distritales. Esa parte se agregará en una versión posterior.</p>
 
 <h2>Cómo se leen las fechas</h2>
@@ -162,6 +162,7 @@ v('f').addEventListener('submit',function(e){
   e.preventDefault();
   var msg=v('msg'),out=v('out'),raw=v('nit').value.trim(),dv=raw.indexOf('-')>=0,txt=raw.split('-')[0].replace(/\D/g,'');
   if(!txt){msg.textContent='Escribe tu NIT con cifras, sin dígito de verificación.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
+  if(v('tipo').value==='pj'&&!dv&&txt.length>=10){msg.textContent='Ese NIT parece traer el dígito de verificación. Escribe solo los 9 primeros dígitos.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
   var o=leer();
   msg.textContent=dv?'Quitamos el dígito de verificación: usamos el NIT sin él.':'';
   if(o.gc&&o.regimen==='rst'){msg.textContent='Un gran contribuyente no puede estar en RST según esta herramienta. Revisa tu RUT.';}
