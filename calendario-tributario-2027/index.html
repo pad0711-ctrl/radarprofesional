@@ -45,7 +45,7 @@
 
 <h2>Qué cubre esta versión</h2>
 <p>Impuestos y obligaciones nacionales del calendario de la DIAN para 2027: renta (personas jurídicas, naturales, grandes contribuyentes, RST y RTE), IVA bimestral y cuatrimestral, IVA consolidado del RST, anticipos del RST, retención en la fuente, activos en el exterior, precios de transferencia, informe país por país, consumo, gasolina y ACPM, carbono, PES, IVA de servicios desde el exterior, bebidas azucaradas y comestibles ultraprocesados, plásticos de un solo uso, y RUB.</p>
-<p>No cubre todavía el GMF, el ICA ni otros impuestos municipales o distritales. Esa parte se agregará en una versión posterior.</p>
+<p>No cubre todavía los certificados de retención, la información exógena, el GMF, el ICA ni otros impuestos municipales o distritales. Esa parte se agregará en una versión posterior.</p>
 
 <h2>Cómo se leen las fechas</h2>
 <p>Las fechas salen de la tabla oficial de la DIAN (Calendario Tributario 2027), que asigna una fecha a cada último dígito del NIT. Para personas naturales en renta y activos en el exterior, la tabla usa los dos últimos dígitos. La información exógena no aparece en el calendario 2027 de la DIAN, así que esta versión no la calcula.</p>
@@ -85,7 +85,7 @@ function calcular(nit,o){
   var t=ult(nit),d=t.d,vv=t.vv,out=[];
   var rst=o.regimen==='rst', rte=o.regimen==='rte';
   var tipo=rte?'pj':o.tipo;
-  var gc=rte||(o.gc&&o.regimen==='ordinario');
+  var gc=o.gc&&o.regimen!=='rst';
   function add(f,ob,per,nota,fuente){out.push({f:f,ob:ob,per:per,nota:nota||'',fuente:fuente||(/^Periodo .*2026$/.test(per)?'Calendario Tributario 2026 (DIAN), vencimiento de enero de 2027':'Calendario Tributario 2027 (DIAN) · sujeto a Ley 2646 de 2026')});}
   var etiquetaDig='Último dígito '+d;
   var etiquetaPn='Dos últimos dígitos '+String(t.n2).padStart(2,'0');
@@ -151,6 +151,7 @@ function ajustarMarcas(){var pj=v('tipo').value==='pj'||v('regimen').value==='rt
 v('tipo').addEventListener('change',ajustarMarcas);
 v('regimen').addEventListener('change',ajustarMarcas);
 v('tipo').addEventListener('change',function(){v('iva').value=v('tipo').value==='pn'?'no':'bim';});
+v('regimen').addEventListener('change',function(){if(regSel.value==='rte'&&ivaSel.value==='no')ivaSel.value='bim';});
 ajustarMarcas();
 function leer(){
   return {tipo:v('tipo').value,regimen:regSel.value,gc:v('gc').value==='si',iva:ivaSel.value,
@@ -174,7 +175,6 @@ v('f').addEventListener('submit',function(e){
   var o=leer();
   msg.textContent=dv?'Quitamos el dígito de verificación: usamos el NIT sin él.':'';
   if(o.gc&&o.regimen==='rst'){msg.textContent='Un gran contribuyente no puede estar en RST según esta herramienta. Revisa tu RUT.';}
-  else if(o.regimen==='rte'){msg.textContent='Con RTE se usa el calendario de grandes contribuyentes (DUR, art. 1.6.1.13.2.11).';}
   var res=window.CALENDARIO.calcular(txt,o);
   res.nit=txt;res.generado=new Date();
   ultimo=res;
