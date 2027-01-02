@@ -20,19 +20,19 @@
 
 <fieldset><legend>Obligaciones que tienes</legend>
 <div class="checks">
-<label><input type="checkbox" id="o_ret" checked> Retención en la fuente (soy agente retenedor)</label>
+<label><input type="checkbox" id="o_ret"> Retención en la fuente (soy agente retenedor)</label>
 <label><input type="checkbox" id="o_exo" disabled=""> Información exógena (2027: sin fechas en el calendario DIAN; no se calcula)</label>
 <label><input type="checkbox" id="o_rub" checked> RUB, registro de beneficiarios finales</label>
-<label><input type="checkbox" id="o_pat" disabled=""> Impuesto al patrimonio (no se calcula: la Ley 2646 podría eliminarlo; pendiente de confirmar)</label>
+<label><input type="checkbox" id="o_pat" disabled=""> Impuesto al patrimonio (no se calcula: derogado por la Ley 2646 de 2026, art. 166, num. 9)</label>
 <label><input type="checkbox" id="o_act"> Activos en el exterior</label>
 <label><input type="checkbox" id="o_pt"> Precios de transferencia</label>
 <label><input type="checkbox" id="o_pais"> Informe país por país</label>
-<label><input type="checkbox" id="o_con"> Consumo (bolsas plásticas y cannabis)</label>
+<label><input type="checkbox" id="o_con"> Impuesto nacional al consumo (incluye bolsas plásticas y cannabis)</label>
 <label><input type="checkbox" id="o_gas"> Gasolina y ACPM</label>
 <label><input type="checkbox" id="o_car"> Impuesto nacional al carbono</label>
 <label><input type="checkbox" id="o_pes"> Pagos de no residentes con presencia económica significativa (PES)</label>
 <label><input type="checkbox" id="o_ivx"> IVA a prestadores de servicios desde el exterior</label>
-<label><input type="checkbox" id="o_beb"> Bebidas ultraprocesadas</label>
+<label><input type="checkbox" id="o_beb"> Bebidas azucaradas y comestibles ultraprocesados</label>
 <label><input type="checkbox" id="o_pla"> Productos plásticos de un solo uso</label>
 </div></fieldset>
 
@@ -52,7 +52,7 @@
 
 <div class="action"><h3>Antes de declarar</h3><p>Esta herramienta es orientativa. Su resultado depende de los datos que marques y no reemplaza el calendario oficial ni el Decreto 1625 de 2016 (DUR). Confirma la fecha en la DIAN antes de presentar o pagar. Si tienes dudas sobre tu caso, consulta con tu contador o revisor fiscal.</p></div>
 
-<p class="source">Fuentes: <a href="https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf">Calendario Tributario 2027 de la DIAN</a> · Decreto 1625 de 2016 (DUR) · Ley 2646 de 2026 (Ley de Rescate Económico), que puede modificar estas fechas.</p>
+<p class="source">Fuentes: <a href="https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf">Calendario Tributario 2027 de la DIAN</a> (los vencimientos de enero de 2027 por periodos de noviembre y diciembre de 2026 vienen del Calendario Tributario 2026) · Decreto 1625 de 2016 (DUR) · Ley 2646 de 2026 (Ley de Rescate Económico), que deroga el impuesto al patrimonio (art. 166, num. 9) y puede modificar estas fechas.</p>
 </article></main>
 <footer><div class="wrap foot"><p><strong>Radar Profesional · Colombia</strong><br>Revisoría fiscal, auditoría y tributación.</p><p>Medio editorial independiente. El contenido es informativo y no sustituye asesoría profesional.<br><a href="/#derechos">Fuentes, derechos y correcciones</a> · <a href="mailto:radarprofesional@proton.me">Contacto</a></p></div></footer>
 <script>
@@ -128,9 +128,9 @@ function calcular(nit,o){
   if(o.pes) add(D(2027,4,21),'PES · declaración anual','Año gravable 2026','Fecha fija para todos los NIT (independiente del NIT)');
   if(o.ivx) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'IVA a prestadores de servicios desde el exterior','Periodo '+r[3],'Fecha fija');});
   if(o.beb) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'Bebidas ultraprocesadas','Periodo '+r[3],'Fecha fija');});
-  if(o.pla) add(D(2027,2,12),'Productos plásticos de un solo uso · presentación y pago','Año gravable 2026','Fecha fija para todos los NIT');
+  if(o.pla) add(D(2027,2,12),'Productos plásticos de un solo uso · presentación y pago','Año gravable 2026','Pendiente: el art. 166, num. 2 de la Ley 2646 de 2026 parece derogar este impuesto; confirmar antes de usar esta fecha');
   if(o.exo){out.exoPendiente=true;}
-  if(o.rub) RUB.forEach(function(r){var f=D(2027,r[0],r[1]),fds=(f.getDay()===0||f.getDay()===6);add(f,'RUB · actualización de beneficiarios finales','Actualización 2027',fds?'Cae en fin de semana: confirmar el día hábil siguiente':'Fecha fija para todos los NIT');});
+  if(o.rub&&tipo==='pj') RUB.forEach(function(r){var f=D(2027,r[0],r[1]),fds=(f.getDay()===0||f.getDay()===6);add(f,'RUB · actualización de beneficiarios finales','Actualización 2027',fds?'Cae en fin de semana: confirmar el día hábil siguiente':'Fecha fija para todos los NIT');});
   out.sort(function(a,b){return a.f-b.f;});
   return {digito:d,n2:t.n2,obligaciones:out};
 }
@@ -162,7 +162,7 @@ v('f').addEventListener('submit',function(e){
   e.preventDefault();
   var msg=v('msg'),out=v('out'),raw=v('nit').value.trim(),dv=raw.indexOf('-')>=0,txt=raw.split('-')[0].replace(/\D/g,'');
   if(!txt){msg.textContent='Escribe tu NIT con cifras, sin dígito de verificación.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
-  if(v('tipo').value==='pj'&&!dv&&txt.length>=10){msg.textContent='Ese NIT parece traer el dígito de verificación. Escribe solo los 9 primeros dígitos.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
+  if((v('tipo').value==='pj'||regSel.value==='rte')&&!dv&&txt.length>=10){msg.textContent='Ese NIT parece traer el dígito de verificación. Escribe solo los 9 primeros dígitos.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
   var o=leer();
   msg.textContent=dv?'Quitamos el dígito de verificación: usamos el NIT sin él.':'';
   if(o.gc&&o.regimen==='rst'){msg.textContent='Un gran contribuyente no puede estar en RST según esta herramienta. Revisa tu RUT.';}
@@ -186,6 +186,10 @@ v('csv').addEventListener('click',function(){
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
 });
+function limpiarResultados(){v('out').innerHTML='';ultimo=null;v('csv').disabled=true;v('msg').textContent='';}
+v('f').addEventListener('input',limpiarResultados);
+v('f').addEventListener('change',limpiarResultados);
+
 })();
 </script>
 </body></html>
