@@ -11,7 +11,7 @@
 
 <form id="f">
 <div class="grid">
-<div class="field"><label for="nit">NIT sin dígito de verificación</label><input id="nit" type="text" inputmode="numeric" maxlength="12" placeholder="Ej. 900123456"></div>
+<div class="field"><label for="nit">NIT sin dígito de verificación</label><input id="nit" type="text" inputmode="numeric" maxlength="16" placeholder="Ej. 900123456"></div>
 <div class="field"><label for="tipo">Tipo de contribuyente</label><select id="tipo"><option value="pj">Persona jurídica</option><option value="pn">Persona natural</option></select><small>Con RTE el tipo es persona jurídica.</small></div>
 <div class="field"><label for="regimen">Régimen</label><select id="regimen"><option value="ordinario">Ordinario (régimen general)</option><option value="rst">Régimen Simple de Tributación (RST)</option><option value="rte">Régimen Tributario Especial (RTE)</option></select></div>
 <div class="field"><label for="gc">Gran contribuyente</label><select id="gc"><option value="no">No</option><option value="si">Sí</option></select><small>Búscalo en tu RUT o en la resolución de la DIAN. La herramienta no lo consulta.</small></div>
@@ -85,8 +85,8 @@ function calcular(nit,o){
   var t=ult(nit),d=t.d,vv=t.vv,out=[];
   var rst=o.regimen==='rst', rte=o.regimen==='rte';
   var tipo=rte?'pj':o.tipo;
-  var gc=o.gc&&o.regimen==='ordinario';
-  function add(f,ob,per,nota,fuente){out.push({f:f,ob:ob,per:per,nota:nota||'',fuente:fuente||(/2026$/.test(per)?'Calendario Tributario 2026 (DIAN), vencimiento de enero de 2027':'Calendario Tributario 2027 (DIAN) · sujeto a Ley 2646 de 2026')});}
+  var gc=rte||(o.gc&&o.regimen==='ordinario');
+  function add(f,ob,per,nota,fuente){out.push({f:f,ob:ob,per:per,nota:nota||'',fuente:fuente||(/^Periodo .*2026$/.test(per)?'Calendario Tributario 2026 (DIAN), vencimiento de enero de 2027':'Calendario Tributario 2027 (DIAN) · sujeto a Ley 2646 de 2026')});}
   var etiquetaDig='Último dígito '+d;
   var etiquetaPn='Dos últimos dígitos '+String(t.n2).padStart(2,'0');
 
@@ -102,7 +102,7 @@ function calcular(nit,o){
     } else {
       add(pnFecha(vv),'Renta personas naturales y sucesiones ilíquidas','Año gravable 2026',etiquetaPn);
     }
-    if(rte) add(D(2027,6,30),'RTE · actualización y memoria económica','Año gravable 2026','Fecha por confirmar: no aparece en el calendario 2027 de la DIAN','Pendiente: sin fuente oficial 2027 en esta herramienta');
+    if(rte) add(D(2027,6,30),'RTE · actualización del registro y memoria económica','Año gravable 2026','Fecha fija para todos los NIT. La memoria solo si los ingresos del año anterior superan 160.000 UVT','Decreto 1625 de 2016 (DUR), art. 1.6.1.13.2.25');
     if(o.iva==='bim') IVA_BIM.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'IVA bimestral','Periodo '+r[3],etiquetaDig);});
     if(o.iva==='cuat') IVA_CUAT.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'IVA cuatrimestral','Periodo '+r[3],etiquetaDig);});
   }
@@ -150,6 +150,7 @@ regSel.addEventListener('change',ajustarIva);ajustarIva();
 function ajustarMarcas(){var pj=v('tipo').value==='pj'||v('regimen').value==='rte';v('o_ret').checked=pj;v('o_rub').checked=pj;}
 v('tipo').addEventListener('change',ajustarMarcas);
 v('regimen').addEventListener('change',ajustarMarcas);
+v('tipo').addEventListener('change',function(){v('iva').value=v('tipo').value==='pn'?'no':'bim';});
 ajustarMarcas();
 function leer(){
   return {tipo:v('tipo').value,regimen:regSel.value,gc:v('gc').value==='si',iva:ivaSel.value,
@@ -160,21 +161,26 @@ function filasCsv(res){
   function c(x){return q+String(x).split(q).join(q+q)+q;}
   var cab=['Fecha (ISO)','Fecha','Obligación','Periodo','Nota','Fuente'].map(c).join(';');
   var filas=res.obligaciones.map(function(o){return [iso(o.f),fmt(o.f),o.ob,o.per,o.nota,o.fuente].map(c).join(';');});
-  return String.fromCharCode(65279)+[cab].concat(filas).join(String.fromCharCode(10));
+  var meta=[['NIT sin dígito de verificación',res.nit],['Perfil',res.perfil],['Fecha de generación',iso(res.generado)]].map(function(p){return c(p[0])+';'+c(p[1]);});
+  return String.fromCharCode(65279)+meta.concat([cab]).concat(filas).join(String.fromCharCode(10));
 }
 v('f').addEventListener('submit',function(e){
   e.preventDefault();
   var msg=v('msg'),out=v('out'),raw=v('nit').value.trim(),dv=raw.indexOf('-')>=0,txt=raw.split('-')[0].replace(/\D/g,'');
   if(!txt){msg.textContent='Escribe tu NIT con cifras, sin dígito de verificación.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
+  if(/[A-Za-z]/.test(raw)){msg.textContent='El NIT solo lleva números. Quita letras y escribe los dígitos sin dígito de verificación.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
+  if(txt.length<6){msg.textContent='Ese NIT es muy corto. Escribe el NIT completo, sin dígito de verificación.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
   if((v('tipo').value==='pj'||regSel.value==='rte')&&!dv&&txt.length>=10){msg.textContent='Ese NIT parece traer el dígito de verificación. Escribe solo los 9 primeros dígitos.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
   var o=leer();
   msg.textContent=dv?'Quitamos el dígito de verificación: usamos el NIT sin él.':'';
   if(o.gc&&o.regimen==='rst'){msg.textContent='Un gran contribuyente no puede estar en RST según esta herramienta. Revisa tu RUT.';}
-  else if(o.gc&&o.regimen==='rte'){msg.textContent='La marca de gran contribuyente solo cambia la renta en régimen ordinario; con RTE se usa el calendario de personas jurídicas.';}
+  else if(o.regimen==='rte'){msg.textContent='Con RTE se usa el calendario de grandes contribuyentes (DUR, art. 1.6.1.13.2.11).';}
   var res=window.CALENDARIO.calcular(txt,o);
+  res.nit=txt;res.generado=new Date();
   ultimo=res;
   if(res.exoPendiente){msg.textContent=(msg.textContent?msg.textContent+' ':'')+'Información exógena 2027: el calendario de la DIAN no trae estas fechas; no se incluyen hasta que se publiquen.';}
   var etiqueta=(o.regimen==='rst'?'RST':o.regimen==='rte'?'RTE':'Ordinario')+' · '+(o.tipo==='pj'||o.regimen==='rte'?'Persona jurídica':'Persona natural')+(o.gc?' · gran contribuyente':'');
+  res.perfil=etiqueta;
   var h='<div class="sum"><strong>NIT terminado en '+String(res.n2).padStart(2,'0')+'</strong> · último dígito '+res.digito+' · '+etiqueta+'</div>';
   h+='<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Fecha límite</th><th>Obligación</th><th>Periodo</th><th>Nota</th></tr></thead><tbody>';
   res.obligaciones.forEach(function(r){h+='<tr><td><strong>'+esc(fmt(r.f))+'</strong></td><td>'+esc(r.ob)+'</td><td>'+esc(r.per)+'</td><td>'+esc(r.nota)+'</td></tr>';});
@@ -186,7 +192,7 @@ v('csv').addEventListener('click',function(){
   if(!ultimo)return;
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([filasCsv(ultimo)],{type:'text/csv;charset=utf-8'}));
-  a.download='calendario-2027-nit-'+String(ultimo.n2).padStart(2,'0')+'.csv';
+  a.download='calendario-2027-nit-'+ultimo.nit+'-'+iso(ultimo.generado)+'.csv';
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
 });
