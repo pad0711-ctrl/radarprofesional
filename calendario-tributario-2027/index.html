@@ -21,9 +21,9 @@
 <fieldset><legend>Obligaciones que tienes</legend>
 <div class="checks">
 <label><input type="checkbox" id="o_ret" checked> Retención en la fuente (soy agente retenedor)</label>
-<label><input type="checkbox" id="o_exo" checked> Información exógena</label>
+<label><input type="checkbox" id="o_exo" disabled=""> Información exógena (2027: sin fechas en el calendario DIAN; no se calcula)</label>
 <label><input type="checkbox" id="o_rub" checked> RUB, registro de beneficiarios finales</label>
-<label><input type="checkbox" id="o_pat"> Impuesto al patrimonio</label>
+<label><input type="checkbox" id="o_pat" disabled=""> Impuesto al patrimonio (no se calcula: la Ley 2646 podría eliminarlo; pendiente de confirmar)</label>
 <label><input type="checkbox" id="o_act"> Activos en el exterior</label>
 <label><input type="checkbox" id="o_pt"> Precios de transferencia</label>
 <label><input type="checkbox" id="o_pais"> Informe país por país</label>
@@ -41,7 +41,7 @@
 
 <p id="msg" class="msg"></p>
 <div id="out"></div>
-<div class="actions"><button id="csv" class="alt" type="button" disabled>Descargar resultado (Excel)</button></div>
+<div class="actions"><button id="csv" class="alt" type="button" disabled>Descargar resultado (CSV, se abre en Excel)</button></div>
 
 <h2>Qué cubre esta versión</h2>
 <p>Impuestos y obligaciones nacionales del calendario de la DIAN para 2027: renta (personas jurídicas, naturales, grandes contribuyentes, RST y RTE), IVA bimestral y cuatrimestral, IVA consolidado del RST, anticipos del RST, retención en la fuente, impuesto al patrimonio, activos en el exterior, precios de transferencia, informe país por país, consumo, gasolina y ACPM, carbono, PES, IVA de servicios desde el exterior, bebidas ultraprocesadas, plásticos de un solo uso, RUB y exógena.</p>
@@ -52,7 +52,7 @@
 
 <div class="action"><h3>Antes de declarar</h3><p>Esta herramienta es orientativa. Su resultado depende de los datos que marques y no reemplaza el calendario oficial ni el Decreto 1625 de 2016 (DUR). Confirma la fecha en la DIAN antes de presentar o pagar. Si tienes dudas sobre tu caso, consulta con tu contador o revisor fiscal.</p></div>
 
-<p class="source">Fuentes: <a href="https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf">Calendario Tributario 2027 de la DIAN</a> · Decreto 1625 de 2016 (DUR) · Ley 2646 de 2027 (Ley de Rescate Económico), que puede modificar estas fechas.</p>
+<p class="source">Fuentes: <a href="https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf">Calendario Tributario 2027 de la DIAN</a> · Decreto 1625 de 2016 (DUR) · Ley 2646 de 2026 (Ley de Rescate Económico), que puede modificar estas fechas.</p>
 </article></main>
 <footer><div class="wrap foot"><p><strong>Radar Profesional · Colombia</strong><br>Revisoría fiscal, auditoría y tributación.</p><p>Medio editorial independiente. El contenido es informativo y no sustituye asesoría profesional.<br><a href="/#derechos">Fuentes, derechos y correcciones</a> · <a href="mailto:radarprofesional@proton.me">Contacto</a></p></div></footer>
 <script>
@@ -65,13 +65,13 @@ var PN_SEP=[1,2,3,6,7,8,9,10,13,14,15,16,17,20,21,22,23,24,27,28];
 var PN_OCT=[1,4,5,6,7,8,11,12,13,14,15,19,20,21,22,25,26];
 var RST_REN=[15,19,20,21,22];
 var RST_IVA=[15,16,17,18,19];
-var RST_ANT=[[2027,3,[9,10,11,12,15,16,17,18,19,23],'ene-feb'],[2027,5,[12,13,14,17,18,19,20,21,24,25],'mar-abr'],[2027,7,[13,14,15,16,19,21,22,23,26,27],'may-jun'],[2027,9,[9,10,13,14,15,16,17,20,21,22],'jul-ago'],[2027,11,[10,11,12,16,17,18,19,22,23,24],'sep-oct'],[2028,1,[12,13,14,17,18,19,20,21,24,25],'nov-dic']];
-var IVA_BIM=[[2027,3,[9,10,11,12,15,16,17,18,19,23],'ene-feb'],[2027,5,[12,13,14,17,18,19,20,21,24,25],'mar-abr'],[2027,7,[13,14,15,16,19,21,22,23,26,27],'may-jun'],[2027,9,[9,10,13,14,15,16,17,20,21,22],'jul-ago'],[2027,11,[10,11,12,16,17,18,19,22,23,24],'sep-oct'],[2028,1,[12,13,14,17,18,19,20,21,24,25],'nov-dic']];
-var IVA_CUAT=[[2027,5,[12,13,14,17,18,19,20,21,24,25],'ene-abr'],[2027,9,[9,10,13,14,15,16,17,20,21,22],'may-ago'],[2028,1,[12,13,14,17,18,19,20,21,24,25],'sep-dic']];
-var RET=[[2027,2,[9,10,11,12,15,16,17,18,19,22],'enero'],[2027,3,[9,10,11,12,15,16,17,18,19,23],'febrero'],[2027,4,[9,12,13,14,15,19,20,21,22,23],'marzo'],[2027,5,[12,13,14,17,18,19,20,21,24,25],'abril'],[2027,6,[10,11,14,15,16,17,18,21,22,23],'mayo'],[2027,7,[13,14,15,16,19,21,22,23,26,27],'junio'],[2027,8,[10,11,12,13,17,18,19,20,23,24],'julio'],[2027,9,[9,10,13,14,15,16,17,20,21,22],'agosto'],[2027,10,[11,12,13,14,15,19,20,21,22,25],'septiembre'],[2027,11,[10,11,12,16,17,18,19,22,23,24],'octubre'],[2027,12,[10,13,14,15,16,17,20,21,22,23],'noviembre'],[2028,1,[12,13,14,17,18,19,20,21,24,25],'diciembre']];
+var RST_ANT=[[2027,1,[13,14,15,18,19,20,21,22,25,26],'nov-dic 2026'],[2027,3,[9,10,11,12,15,16,17,18,19,23],'ene-feb'],[2027,5,[12,13,14,17,18,19,20,21,24,25],'mar-abr'],[2027,7,[13,14,15,16,19,21,22,23,26,27],'may-jun'],[2027,9,[9,10,13,14,15,16,17,20,21,22],'jul-ago'],[2027,11,[10,11,12,16,17,18,19,22,23,24],'sep-oct'],[2028,1,[12,13,14,17,18,19,20,21,24,25],'nov-dic']];
+var IVA_BIM=[[2027,1,[13,14,15,18,19,20,21,22,25,26],'nov-dic 2026'],[2027,3,[9,10,11,12,15,16,17,18,19,23],'ene-feb'],[2027,5,[12,13,14,17,18,19,20,21,24,25],'mar-abr'],[2027,7,[13,14,15,16,19,21,22,23,26,27],'may-jun'],[2027,9,[9,10,13,14,15,16,17,20,21,22],'jul-ago'],[2027,11,[10,11,12,16,17,18,19,22,23,24],'sep-oct'],[2028,1,[12,13,14,17,18,19,20,21,24,25],'nov-dic']];
+var IVA_CUAT=[[2027,1,[13,14,15,18,19,20,21,22,25,26],'sep-dic 2026'],[2027,5,[12,13,14,17,18,19,20,21,24,25],'ene-abr'],[2027,9,[9,10,13,14,15,16,17,20,21,22],'may-ago'],[2028,1,[12,13,14,17,18,19,20,21,24,25],'sep-dic']];
+var RET=[[2027,1,[13,14,15,18,19,20,21,22,25,26],'diciembre 2026'],[2027,2,[9,10,11,12,15,16,17,18,19,22],'enero'],[2027,3,[9,10,11,12,15,16,17,18,19,23],'febrero'],[2027,4,[9,12,13,14,15,19,20,21,22,23],'marzo'],[2027,5,[12,13,14,17,18,19,20,21,24,25],'abril'],[2027,6,[10,11,14,15,16,17,18,21,22,23],'mayo'],[2027,7,[13,14,15,16,19,21,22,23,26,27],'junio'],[2027,8,[10,11,12,13,17,18,19,20,23,24],'julio'],[2027,9,[9,10,13,14,15,16,17,20,21,22],'agosto'],[2027,10,[11,12,13,14,15,19,20,21,22,25],'septiembre'],[2027,11,[10,11,12,16,17,18,19,22,23,24],'octubre'],[2027,12,[10,13,14,15,16,17,20,21,22,23],'noviembre'],[2028,1,[12,13,14,17,18,19,20,21,24,25],'diciembre']];
 var SEP_DIG=[9,10,13,14,15,16,17,20,21,22];
-var GAS=[[2027,2,12,'enero'],[2027,3,12,'febrero'],[2027,4,14,'marzo'],[2027,5,17,'abril'],[2027,6,15,'mayo'],[2027,7,16,'junio'],[2027,8,13,'julio'],[2027,9,14,'agosto'],[2027,10,14,'septiembre'],[2027,11,16,'octubre'],[2027,12,15,'noviembre'],[2028,1,17,'diciembre']];
-var BIM_FIJO=[[2027,3,12,'ene-feb'],[2027,5,17,'mar-abr'],[2027,7,16,'may-jun'],[2027,9,14,'jul-ago'],[2027,11,16,'sep-oct'],[2028,1,17,'nov-dic']];
+var GAS=[[2027,1,18,'diciembre 2026'],[2027,2,12,'enero'],[2027,3,12,'febrero'],[2027,4,14,'marzo'],[2027,5,17,'abril'],[2027,6,15,'mayo'],[2027,7,16,'junio'],[2027,8,13,'julio'],[2027,9,14,'agosto'],[2027,10,14,'septiembre'],[2027,11,16,'octubre'],[2027,12,15,'noviembre'],[2028,1,17,'diciembre']];
+var BIM_FIJO=[[2027,1,18,'nov-dic 2026'],[2027,3,12,'ene-feb'],[2027,5,17,'mar-abr'],[2027,7,16,'may-jun'],[2027,9,14,'jul-ago'],[2027,11,16,'sep-oct'],[2028,1,17,'nov-dic']];
 var RUB=[[2,1],[5,1],[8,1],[11,1]];
 
 function D(y,m,d){return new Date(y,m-1,d);}
@@ -86,23 +86,23 @@ function calcular(nit,o){
   var rst=o.regimen==='rst', rte=o.regimen==='rte';
   var tipo=rte?'pj':o.tipo;
   var gc=o.gc&&o.regimen==='ordinario';
-  function add(f,ob,per,nota,fuente){out.push({f:f,ob:ob,per:per,nota:nota||'',fuente:fuente||'Calendario Tributario 2027 (DIAN) · sujeto a Ley 2646 de 2027'});}
+  function add(f,ob,per,nota,fuente){out.push({f:f,ob:ob,per:per,nota:nota||'',fuente:fuente||'Calendario Tributario 2027 (DIAN) · sujeto a Ley 2646 de 2026'});}
   var etiquetaDig='Último dígito '+d;
   var etiquetaPn='Dos últimos dígitos '+String(t.n2).padStart(2,'0');
 
   if(rst){
-    add(D(2027,4,RST_REN[gix(d)]),'RST · declaración consolidada de renta','Declaración de 2027',etiquetaDig+' (grupos de dígitos)');
+    add(D(2027,4,RST_REN[gix(d)]),'RST · declaración consolidada de renta','Año gravable 2026',etiquetaDig+' (grupos de dígitos)');
     RST_ANT.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'RST · anticipo bimestral','Periodo '+r[3],etiquetaDig);});
-    add(D(2027,2,RST_IVA[gix(d)]),'RST · declaración consolidada de IVA','Declaración de 2027',etiquetaDig+' (grupos de dígitos)');
+    add(D(2027,2,RST_IVA[gix(d)]),'RST · declaración consolidada de IVA','Año gravable 2026',etiquetaDig+' (grupos de dígitos)');
   } else {
     if(gc){
-      R_GC.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),r[3],'Declaración de 2027',etiquetaDig+' · gran contribuyente');});
+      R_GC.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),r[3],'Año gravable 2026',etiquetaDig+' · gran contribuyente');});
     } else if(tipo==='pj'){
-      R_PJ.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),r[3],'Declaración de 2027',etiquetaDig+(rte?' · RTE: confirma con tu contador':''));});
+      R_PJ.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),r[3],'Año gravable 2026',etiquetaDig+(rte?' · RTE: confirma con tu contador':''));});
     } else {
-      add(pnFecha(vv),'Renta personas naturales y sucesiones ilíquidas','Declaración de 2027',etiquetaPn);
+      add(pnFecha(vv),'Renta personas naturales y sucesiones ilíquidas','Año gravable 2026',etiquetaPn);
     }
-    if(rte) add(D(2027,6,30),'RTE · actualización y memoria económica','Declaración de 2027','Fecha de 2027 por confirmar para 2027: no aparece en el calendario 2027 de la DIAN');
+    if(rte) add(D(2027,6,30),'RTE · actualización y memoria económica','Año gravable 2026','Fecha de 2027 por confirmar para 2027: no aparece en el calendario 2027 de la DIAN');
     if(o.iva==='bim') IVA_BIM.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'IVA bimestral','Periodo '+r[3],etiquetaDig);});
     if(o.iva==='cuat') IVA_CUAT.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'IVA cuatrimestral','Periodo '+r[3],etiquetaDig);});
   }
@@ -110,27 +110,27 @@ function calcular(nit,o){
   if(o.ret) RET.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'Retención en la fuente (declaración mensual)','Periodo '+r[3],etiquetaDig);});
 
   if(o.pat){
-    add(D(2027,5,R_PJ[0][2][dix(d)]),'Impuesto al patrimonio · 1.ª cuota','Declaración de 2027',etiquetaDig);
-    add(D(2027,9,14),'Impuesto al patrimonio · 2.ª cuota','Declaración de 2027','Fecha fija para todos los NIT');
+    add(D(2027,5,R_PJ[0][2][dix(d)]),'Impuesto al patrimonio · 1.ª cuota','Año gravable 2026',etiquetaDig);
+    add(D(2027,9,14),'Impuesto al patrimonio · 2.ª cuota','Año gravable 2026','Fecha fija para todos los NIT');
   }
   if(o.act){
     var fa = gc?D(2027,4,R_GC[1][2][dix(d)]):(rst?D(2027,4,RST_REN[gix(d)]):((tipo==='pj')?D(2027,5,R_PJ[0][2][dix(d)]):pnFecha(vv)));
-    add(fa,'Declaración anual de activos en el exterior','Declaración de 2027',(tipo==='pn'&&!gc&&!rst)?etiquetaPn:etiquetaDig);
+    add(fa,'Declaración anual de activos en el exterior','Año gravable 2026',(tipo==='pn'&&!gc&&!rst)?etiquetaPn:etiquetaDig);
   }
   if(o.pt){
-    add(D(2027,9,SEP_DIG[dix(d)]),'Precios de transferencia · declaración informativa y documentación comprobatoria','Declaración de 2027',etiquetaDig);
+    add(D(2027,9,SEP_DIG[dix(d)]),'Precios de transferencia · declaración informativa y documentación comprobatoria','Año gravable 2026',etiquetaDig);
   }
-  if(o.pais) add(D(2027,12,15),'Informe país por país','Declaración de 2027','Fecha fija para todos los NIT; aplica a grupos obligados');
+  if(o.pais) add(D(2027,12,15),'Informe país por país','Año gravable 2026','Fecha fija para todos los NIT; aplica a grupos obligados');
   if(o.con) IVA_BIM.forEach(function(r){add(D(r[0],r[1],r[2][dix(d)]),'Consumo (bolsas plásticas y cannabis)','Periodo '+r[3],etiquetaDig);});
   if(o.gas) GAS.forEach(function(r){add(D(r[0],r[1],r[2]),'Gasolina y ACPM · declaración y pago mensual','Periodo '+r[3],'Fecha fija');});
   if(o.car) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'Impuesto nacional al carbono','Periodo '+r[3],'Fecha fija');});
   if(o.pes) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'PES · pagos anticipados bimestrales','Periodo '+r[3],'Fecha fija');});
-  if(o.pes) add(D(2027,4,21),'PES · declaración anual','Declaración de 2027','Fecha fija para todos los NIT (independiente del NIT)');
+  if(o.pes) add(D(2027,4,21),'PES · declaración anual','Año gravable 2026','Fecha fija para todos los NIT (independiente del NIT)');
   if(o.ivx) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'IVA a prestadores de servicios desde el exterior','Periodo '+r[3],'Fecha fija');});
   if(o.beb) BIM_FIJO.forEach(function(r){add(D(r[0],r[1],r[2]),'Bebidas ultraprocesadas','Periodo '+r[3],'Fecha fija');});
-  if(o.pla) add(D(2027,2,12),'Productos plásticos de un solo uso · presentación y pago','Declaración de 2027','Fecha fija para todos los NIT');
+  if(o.pla) add(D(2027,2,12),'Productos plásticos de un solo uso · presentación y pago','Año gravable 2026','Fecha fija para todos los NIT');
   if(o.exo){out.exoPendiente=true;}
-  if(o.rub) RUB.forEach(function(r){add(D(2027,r[0],r[1]),'RUB · actualización de beneficiarios finales','Actualización 2027','Fecha fija para todos los NIT');});
+  if(o.rub) RUB.forEach(function(r){var f=D(2027,r[0],r[1]),fds=(f.getDay()===0||f.getDay()===6);add(f,'RUB · actualización de beneficiarios finales','Actualización 2027',fds?'Cae en fin de semana: confirmar el día hábil siguiente':'Fecha fija para todos los NIT');});
   out.sort(function(a,b){return a.f-b.f;});
   return {digito:d,n2:t.n2,obligaciones:out};
 }
@@ -160,10 +160,10 @@ function filasCsv(res){
 }
 v('f').addEventListener('submit',function(e){
   e.preventDefault();
-  var msg=v('msg'),out=v('out'),txt=v('nit').value.replace(/\D/g,'');
+  var msg=v('msg'),out=v('out'),raw=v('nit').value.trim(),dv=raw.indexOf('-')>=0,txt=raw.split('-')[0].replace(/\D/g,'');
   if(!txt){msg.textContent='Escribe tu NIT con cifras, sin dígito de verificación.';out.innerHTML='';ultimo=null;v('csv').disabled=true;return;}
   var o=leer();
-  msg.textContent='';
+  msg.textContent=dv?'Quitamos el dígito de verificación: usamos el NIT sin él.':'';
   if(o.gc&&o.regimen==='rst'){msg.textContent='Un gran contribuyente no puede estar en RST según esta herramienta. Revisa tu RUT.';}
   else if(o.gc&&o.regimen==='rte'){msg.textContent='La marca de gran contribuyente solo cambia la renta en régimen ordinario; con RTE se usa el calendario de personas jurídicas.';}
   var res=window.CALENDARIO.calcular(txt,o);
